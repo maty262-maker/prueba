@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva de Asientos</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+}
+
+.pantalla{
+    width:400px;
+    height:40px;
+    background:#ccc;
+    margin:20px auto;
+    line-height:40px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.fila{
+    display:flex;
+    justify-content:center;
+    margin:5px;
+}
+
+.asiento{
+    width:40px;
+    height:40px;
+    margin:4px;
+    border:none;
+    border-radius:8px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.ocupado{
+    background:#d32f2f;
+}
+
+button.reiniciar{
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<h2>Seleccionar asiento</h2>
+
+<div class="pantalla">PANTALLA</div>
+
+<div id="cine"></div>
+
+<p>
+🟩 Disponible &nbsp;&nbsp;
+🟥 Ocupado
+</p>
+
+<button class="reiniciar" onclick="reiniciar()">Reiniciar</button>
+
+<script>
+
+const filas = ["A","B","C","D","E","F"];
+const columnas = 8;
+
+const cine = document.getElementById("cine");
+
+filas.forEach(fila=>{
+
+    let divFila = document.createElement("div");
+    divFila.className="fila";
+
+    for(let i=1;i<=columnas;i++){
+
+        let asiento = document.createElement("button");
+        asiento.className="asiento";
+        asiento.innerText=fila+i;
+
+        asiento.onclick=()=>{
+            asiento.classList.toggle("ocupado");
+        };
+
+        divFila.appendChild(asiento);
+    }
+
+    cine.appendChild(divFila);
+
+});
+
+function reiniciar(){
+    document.querySelectorAll(".asiento").forEach(a=>{
+        a.classList.remove("ocupado");
+    });
+}
+
+</script>
+
+</body>
+</html>
